@@ -22,6 +22,7 @@
     <tbody>
         <?php
             while ($product = $data->fetch(\PDO::FETCH_ASSOC)) {
+                $product = array_map(fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES), $product);
                 extract($product);
                 echo "
                 <tr>

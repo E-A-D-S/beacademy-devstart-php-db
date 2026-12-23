@@ -36,11 +36,11 @@ class ProductController extends AbstractController
             INSERT INTO tb_product
             (name, description, value, photo, quantity, category_id, created_at) 
             VALUES 
-            ('{$name}', '{$description}', '{$value}', '{$photo}', '{$quantity}', '{$categoryId}', '{$createdAt}');
+            (?, ?, ?, ?, ?, ?, ?);
             ";
 
             $result = $con->prepare($query);
-            $result->execute();
+            $result->execute([$name, $description, $value, $photo, $quantity, $categoryId, $createdAt]);
 
             echo 'pronto, produto adiionado';
       }
@@ -71,21 +71,21 @@ class ProductController extends AbstractController
 
          $query = "
             UPDATE tb_product SET
-            name='{$name}',
-            description='{$description}',
-            value='{$value}',
-            photo='{$photo}',
-            quantity='{$quantity}'
-         WHERE id='{$id}'
+            name=?,
+            description=?,
+            value=?,
+            photo=?,
+            quantity=?
+         WHERE id=?
       ";
 
          $resultUpdate = $con->prepare($query);
-         $resultUpdate->execute();
+         $resultUpdate->execute([$name, $description, $value, $photo, $quantity, $id]);
 
          echo 'pronto, produto atualizado';
       }   
-      $product = $con->prepare("SELECT * FROM tb_product WHERE id='{$id}' ");
-      $product-> execute();
+      $product = $con->prepare('SELECT * FROM tb_product WHERE id=?');
+      $product->execute([$id]);
 
       parent::render('product/edit', [
          'product' => $product->fetch(\PDO::FETCH_ASSOC),
@@ -98,8 +98,8 @@ class ProductController extends AbstractController
 
       $con = Connection::getConnection();
 
-      $result = $con->prepare("DELETE FROM tb_product WHERE id='{$id}'");
-      $result->execute();
+      $result = $con->prepare('DELETE FROM tb_product WHERE id=?');
+      $result->execute([$id]);
 
       parent::renderMessage('pronto, produto excluido');
    }
@@ -114,7 +114,9 @@ class ProductController extends AbstractController
          $content ='';
 
          while($product = $result->fetch(\PDO::FETCH_ASSOC)) {
-             extract($product);
+             // Escapa o texto do banco antes de montar o HTML do PDF.
+            $product = array_map(fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES), $product);
+            extract($product);
 
             $content .= "
                <tr>

@@ -27,12 +27,12 @@ class CategoryController extends AbstractController
             $name = $_POST['name'];
             $description = $_POST['description'];
 
-            $query = "INSERT INTO tb_category(name, description) VALUEs ('{$name}', '{$description}')";
+            $query = "INSERT INTO tb_category(name, description) VALUEs (?, ?)";
             
             $con = Connection::getConnection();
 
             $result = $con->prepare($query);
-            $result->execute();
+            $result->execute([$name, $description]);
 
             echo 'pronto, categoria inserida';
         }
@@ -44,9 +44,9 @@ class CategoryController extends AbstractController
           $con = Connection::getConnection();
             $id = $_GET['id'];
 
-            $query = "DELETE FROM tb_category WHERE id='{$id}'";
+            $query = "DELETE FROM tb_category WHERE id=?";
             $result =$con->prepare($query);
-            $result->execute();
+            $result->execute([$id]);
 
             echo 'pronto, categoria excluida';
         }
@@ -61,19 +61,19 @@ class CategoryController extends AbstractController
                     $newName = $_POST['name'];
                     $newDescription = $_POST['description'];
 
-                    $queryUpdate = "UPDATE tb_category SET name='{$newName}', description='{$newDescription}' WHERE id='{$id}' ";
+                    $queryUpdate = "UPDATE tb_category SET name=?, description=? WHERE id=?";
 
                     $result = $con->prepare($queryUpdate);
-                    $result -> execute();
+                    $result->execute([$newName, $newDescription, $id]);
 
                     echo 'Pronto, Categoria Atualizada';
                 }
 
 
-                $query = "SELECT * FROM tb_category WHERE id='{$id}'";
+                $query = "SELECT * FROM tb_category WHERE id=?";
 
                 $result = $con->prepare($query);
-                $result->execute();
+                $result->execute([$id]);
 
                 $data = $result->fetch(\PDO::FETCH_ASSOC);
 

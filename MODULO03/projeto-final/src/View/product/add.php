@@ -7,6 +7,7 @@
 
         <?php 
             while ($category = $data->fetch(\PDO::FETCH_ASSOC)) {
+                $category = array_map(fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES), $category);
                 extract($category);
 
                 echo "<option value='{$id}'>{$name}</option>";

@@ -36,7 +36,7 @@ CREATE TABLE tb_disciplina (
 --inserir dados--
 INSERT INTO tb_professor(nome, email, CPF)
 VALUES (
-    'marcos' , 'professor2@exemplo.com', '932240'
+    'Professor Exemplo 1' , 'professor1@exemplo.com', '932240'
 
 );
 

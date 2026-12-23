@@ -2,14 +2,14 @@ USE db_escola;
 
 --INSERIR 1 REGISTRO--
 INSERT INTO tb_professor(nome,email, cpf)
-VALUES ('EDUARDO', 'PROFESSOR1@EXEMPLO.COM', '501244');
+VALUES ('Professor Exemplo 1', 'professor1@exemplo.com', '501244');
 
 
 INSERT INTO tb_professor(nome, email, cfp)
 VALUES 
-('EDUARDO', 'PROFESSOR1@EXEMPLO.COM', '00000000001'),
-('MARCOS', 'exemplo@exemplo.com', '51004422'),
-('DAIANE', 'PROFESSOR3@EXEMPLO.COM', '603347');
+('Professor Exemplo 1', 'professor1@exemplo.com', '00000000001'),
+('Professor Exemplo 2', 'professor2@exemplo.com', '51004422'),
+('Professor Exemplo 3', 'professor3@exemplo.com', '603347');
 
 --EXCLUIR 1 REGISTRO--
 
@@ -21,7 +21,7 @@ DELETE FROM tb_professor;
 
 --editar dados de 1 registro--
 
-UPDATE tb_professor SET nome='marcos almeida' WHERE cpf='932240';
+UPDATE tb_professor SET nome='Professor Exemplo 4' WHERE cpf='932240';
 
 --selecionar dados de todos os professores--
 
